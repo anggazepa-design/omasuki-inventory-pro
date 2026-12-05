@@ -26,7 +26,10 @@ jobs:
       - name: Build APK
         working-directory: proyek
         run: gradle assembleDebug
+      - name: Cari file APK
+        run: find "$GITHUB_WORKSPACE" -name "*.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: OMASUKI-INVENTORY-PRO-APK
-          path: proyek/app/build/outputs/a
+          path: ${{ github.workspace }}/**/*.apk
+          if-no-files-found: error
